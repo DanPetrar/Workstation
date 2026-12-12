@@ -1,6 +1,26 @@
 {
   "folderUid": "",
   "dashboard": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "liveNow": false,
     "panels": [
       {
         "datasource": {
@@ -9,11 +29,60 @@
         },
         "fieldConfig": {
           "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
             "decimals": 1,
             "displayName": "${__field.labels.phase}",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "volt"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -21,8 +90,31 @@
           "x": 0,
           "y": 0
         },
+        "id": 107,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"v\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -37,11 +129,60 @@
         },
         "fieldConfig": {
           "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
             "decimals": 2,
             "displayName": "${__field.labels.phase}",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "amp"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -49,8 +190,31 @@
           "x": 12,
           "y": 0
         },
+        "id": 108,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"a\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -65,11 +229,60 @@
         },
         "fieldConfig": {
           "defaults": {
-            "decimals": 0,
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "decimals": 2,
             "displayName": "${__field.labels.phase}",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "watt"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -77,8 +290,31 @@
           "x": 0,
           "y": 8
         },
+        "id": 109,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"w\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -93,11 +329,60 @@
         },
         "fieldConfig": {
           "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
             "decimals": 2,
             "displayName": "${__field.labels.phase}",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "hertz"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -105,8 +390,31 @@
           "x": 12,
           "y": 8
         },
+        "id": 110,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"hz\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -121,13 +429,62 @@
         },
         "fieldConfig": {
           "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
             "decimals": 2,
             "displayName": "${__field.labels.phase}",
             "max": 1,
             "min": -1,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "none"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -135,8 +492,31 @@
           "x": 0,
           "y": 16
         },
+        "id": 111,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"pf\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -151,11 +531,60 @@
         },
         "fieldConfig": {
           "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
             "decimals": 0,
             "displayName": "${__field.labels.phase}",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
             "unit": "voltamperereact"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -163,8 +592,31 @@
           "x": 12,
           "y": 16
         },
+        "id": 112,
+        "options": {
+          "annotations": {
+            "clustering": -1,
+            "multiLane": false
+          },
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"power\" and r.unit == \"${unit}\" and r._field == \"var\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)",
             "refId": "A"
           }
@@ -190,9 +642,8 @@
               "spanNulls": false
             },
             "displayName": "${__field.labels.phase}",
-            "unit": "kwatth"
-          },
-          "overrides": []
+            "unit": "kwatt"
+          }
         },
         "gridPos": {
           "h": 8,
@@ -212,13 +663,18 @@
             "sort": "none"
           }
         },
+        "pluginVersion": "",
         "targets": [
           {
-            "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
+            "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> map(fn: (r) => ({r with _value: r._value * 60.0}))",
             "refId": "A"
           }
         ],
-        "title": "Active Energy per minute (kWh)",
+        "title": "Active Energy per minute \u00d760 (kW)",
         "type": "timeseries"
       },
       {
@@ -242,8 +698,7 @@
               ]
             },
             "unit": "kwatth"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -269,8 +724,13 @@
           },
           "textMode": "auto"
         },
+        "pluginVersion": "",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "phaseData = from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> sum(column: \"_value\")\n  |> map(fn: (r) => ({_time: now(), _value: r._value, phase: r.phase}))\n\ntotalData = from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> group()\n  |> sum(column: \"_value\")\n  |> map(fn: (r) => ({_time: now(), _value: r._value, phase: \"Total\"}))\n\nunion(tables: [phaseData, totalData])\n  |> group(columns: [\"phase\"])",
             "refId": "A"
           }
@@ -296,9 +756,8 @@
               "spanNulls": false
             },
             "displayName": "${__field.labels.phase}",
-            "unit": "kwatth"
-          },
-          "overrides": []
+            "unit": "kwatt"
+          }
         },
         "gridPos": {
           "h": 8,
@@ -318,17 +777,18 @@
             "sort": "none"
           }
         },
+        "pluginVersion": "",
         "targets": [
           {
             "datasource": {
               "type": "influxdb",
               "uid": "ffnbf64waxe68a"
             },
-            "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh_exp\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])",
+            "query": "from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh_exp\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> map(fn: (r) => ({r with _value: r._value * 60.0}))",
             "refId": "A"
           }
         ],
-        "title": "Injected Active Energy per minute (kWh)",
+        "title": "Injected Active Energy per minute \u00d760 (kW)",
         "type": "timeseries"
       },
       {
@@ -352,8 +812,7 @@
               ]
             },
             "unit": "kwatth"
-          },
-          "overrides": []
+          }
         },
         "gridPos": {
           "h": 8,
@@ -379,8 +838,13 @@
           },
           "textMode": "auto"
         },
+        "pluginVersion": "",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "phaseData = from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh_exp\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> sum(column: \"_value\")\n  |> map(fn: (r) => ({_time: now(), _value: r._value, phase: r.phase}))\n\ntotalData = from(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh_exp\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: true, columns: [\"_value\"])\n  |> group()\n  |> sum(column: \"_value\")\n  |> map(fn: (r) => ({_time: now(), _value: r._value, phase: \"Total\"}))\n\nunion(tables: [phaseData, totalData])\n  |> group(columns: [\"phase\"])",
             "refId": "A"
           }
@@ -440,6 +904,7 @@
             }
           ]
         },
+        "pluginVersion": "",
         "targets": [
           {
             "query": "import \"date\"\n\nfrom(bucket:\"zaxenergy\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn:(r) => r._measurement == \"energy\" and r.unit == \"${unit}\" and r._field == \"kwh\")\n  |> group(columns: [\"phase\", \"unit\"])\n  |> sort(columns: [\"_time\"])\n  |> difference(nonNegative: false, columns: [\"_value\"])\n  |> filter(fn: (r) => r._value < -0.0001)\n  |> group()\n  |> map(fn: (r) => ({_time: date.truncate(t: r._time, unit: 1m), unit: r.unit, _value: 1.0}))\n  |> unique(column: \"_time\")\n  |> sort(columns: [\"_time\"], desc: true)",
@@ -460,8 +925,15 @@
           "x": 0,
           "y": 48
         },
+        "id": 113,
+        "options": {},
+        "pluginVersion": "",
         "targets": [
           {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffnbf64waxe68a"
+            },
             "query": "from(bucket:\"zaxenergy\")\n  |> range(start: -30d)\n  |> filter(fn:(r) => r._measurement == \"data_gap\")\n  |> filter(fn:(r) => r._field == \"status\" or r._field == \"duration_s\" or r._field == \"recovered_count\")\n  |> pivot(rowKey:[\"_time\",\"unit\"], columnKey:[\"_field\"], valueColumn:\"_value\")\n  |> filter(fn:(r) => r.status != \"recovered\")\n  |> sort(columns:[\"_time\"], desc:true)\n  |> keep(columns:[\"_time\",\"unit\",\"status\",\"duration_s\",\"recovered_count\"])",
             "refId": "A"
           }
@@ -527,6 +999,7 @@
         "options": {
           "showHeader": true
         },
+        "pluginVersion": "",
         "targets": [
           {
             "datasource": {
@@ -553,12 +1026,17 @@
         "type": "table"
       }
     ],
+    "preload": false,
     "refresh": "5s",
-    "schemaVersion": 38,
+    "schemaVersion": 42,
     "templating": {
       "list": [
         {
-          "current": {},
+          "allowCustomValue": true,
+          "current": {
+            "text": "",
+            "value": ""
+          },
           "datasource": {
             "type": "influxdb",
             "uid": "ffnbf64waxe68a"
@@ -571,6 +1049,9 @@
           "options": [],
           "query": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: \"zaxenergy\", tag: \"unit\", predicate: (r) => r._measurement == \"power\", start: -30d)",
           "refresh": 1,
+          "regex": "",
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
           "sort": 1,
           "type": "query"
         }
@@ -580,10 +1061,24 @@
       "from": "now-15m",
       "to": "now"
     },
+    "timepicker": {
+      "refresh_intervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ]
+    },
     "timezone": "browser",
     "title": "ZaxEnergy \u2014 Power",
     "uid": "zax-power",
-    "version": 21
+    "version": 23
   },
   "overwrite": true
 }

@@ -457,3 +457,23 @@ change (deployed copy = repo except the InfluxDB token, checked by diff). Grafan
 **Why:** PS-Z007 (topic `zax_BD1B80`) wrote nothing to InfluxDB because it was not in the fixed `UNITS` list (ZaxModbus-PS errors-history 2026-11-27); each new unit needed a hand edit.
 
 **Rollback:** `cp /opt/zax-parser/zax_parser.py.bak-20261127-182240 /opt/zax-parser/zax_parser.py && sudo systemctl restart zax-parser`.
+## 2026-12-12 — Grafana "ZaxEnergy — Power": per-minute energy panels ×60, unit kW
+
+**What:** dashboard `zax-power` v22 → v23 (Grafana API). Panels 100 and 104 keep their
+query (difference of the 60 s cumulative `kwh` / `kwh_exp` counter) plus
+`map(_value * 60.0)`; unit `kwh` → `kwatt`; titles now "Active Energy per minute ×60 (kW)"
+and "Injected Active Energy per minute ×60 (kW)". Nothing else changed. A test copy
+(`zax-power-bars`) was used for the comparison, then deleted on the owner's word.
+Repo copy re-exported: `infrastructure/grafana-power-dashboard.json` (the repo copy was at v21;
+the v22 UI edit of 2026-11-08 was never exported, so the diff also carries that).
+
+**Why:** owner 2026-12-12: the kWh axis on a per-minute line read as kW/min, which is confusing.
+Energy in one minute × 60 = mean power in kW.
+
+**Verified:** PS-Z011, minutes closing 13:52:27 / 13:53:27 / 13:54:27 UTC, phase R:
+panel 0.36 / 1.26 / 1.74 kW vs Active Power 1-min mean 377 / 1271 / 1721 W (within the
+1 Wh = 60 W counter step). 3 h totals counter vs ∫W: R 2069/2078 Wh, S 1183/1198, T 479/490;
+injected T 1056/1055.
+
+**Known limit (left as is, owner's choice):** after a data gap one counter step covers more than
+60 s, so ×60 shows a spike (gap/60 too high). Way back: restore v22 from Grafana's Versions tab.
