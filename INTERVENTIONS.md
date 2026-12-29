@@ -477,3 +477,10 @@ injected T 1056/1055.
 
 **Known limit (left as is, owner's choice):** after a data gap one counter step covers more than
 60 s, so ×60 shows a spike (gap/60 too high). Way back: restore v22 from Grafana's Versions tab.
+
+## 2026-12-29 17:43 — Grafana dashboard zmon-proto1 replaced ("ZMON boards")
+
+**What:** one temperature panel over all series -> "Unit" list, temperature / humidity / pressure charts repeated per board (by sensor name end -h, -p). Gaps shown. Datasource, parser, data unchanged.
+Source: `ZAX-ESP-Multisensor/server/grafana_zmon.py` (copy in `infrastructure/grafana_zmon.py`). Later the same day: age table removed, charts full width.
+**Way back:** Grafana Versions tab, version 1; or `server/grafana-zmon-proto1-v1-backup.json`.
+**Checked:** API queries per board; not seen in a browser.

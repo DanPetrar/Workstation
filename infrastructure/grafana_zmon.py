@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the Grafana datasource 'ZMON-InfluxDB' (Flux, bucket zmon, read-only token) and the dashboard 'zmon-proto1' (4 curves).
+"""Create the Grafana datasource 'ZMON-InfluxDB' (Flux, bucket zmon, read-only token) and the dashboard 'zmon-proto1' (one chart per board and quantity, 'Unit' list).
 Run ON the workstation. The Grafana admin password comes from the environment (GRAFANA_PW), the read token from the file given as argv[1].
 Idempotent: an existing datasource is kept, the dashboard is overwritten.
 """
@@ -33,18 +33,38 @@ else:
         sys.exit(1)
 
 ds = {"type": "influxdb", "uid": DS_UID}
-query = ('from(bucket: "zmon")\n'
-         '  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n'
-         '  |> filter(fn: (r) => r._measurement == "zmon" and r._field == "value")\n'
-         '  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)')
-dash = {"uid": "zmon-proto1", "title": "ZMON prototype 1", "tags": ["zmon"], "timezone": "browser", "schemaVersion": 39,
-        "refresh": "10s", "time": {"from": "now-1h", "to": "now"},
-        "panels": [{"id": 1, "type": "timeseries", "title": "Temperature (°C), one curve per sensor", "datasource": ds,
-                    "gridPos": {"h": 14, "w": 24, "x": 0, "y": 0},
-                    "targets": [{"refId": "A", "datasource": ds, "query": query}],
-                    "fieldConfig": {"defaults": {"unit": "celsius", "displayName": "${__field.labels.sensor}",
-                                                 "custom": {"lineWidth": 1, "spanNulls": 60000}}, "overrides": []},
-                    "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "min", "max"]}}}]}
-st, r = call("POST", "/api/dashboards/db", {"dashboard": dash, "overwrite": True, "message": "zmon prototype 1 (2026-11-22)"})
+BASE = ('from(bucket: "zmon")\n'
+        '  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n'
+        '  |> filter(fn: (r) => r._measurement == "zmon" and r._field == "value")\n')
+# quantity = end of the sensor name: -h humidity, -p pressure, all others temperature
+# (shortcut: a renamed I2C row loses its quantity; when the unit publishes it, filter on a tag instead)
+
+
+def var(name, label, query, hide=0):
+    return {"type": "query", "name": name, "label": label, "datasource": ds, "query": query, "definition": query,
+            "multi": True, "includeAll": True, "refresh": 2, "sort": 1, "hide": hide, "current": {"text": ["All"], "value": ["$__all"]}}
+
+
+def has(end):
+    return BASE + f'  |> filter(fn: (r) => r.unit =~ /^${{unit:regex}}$/ and r.sensor =~ /{end}$/)\n  |> last()\n  |> group()\n  |> distinct(column: "unit")'
+
+
+def chart(pid, title, repeat, cond, unit, y):
+    q = BASE + f'  |> filter(fn: (r) => r.unit == "${{{repeat}}}" and {cond})\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: true)'
+    return {"id": pid, "type": "timeseries", "title": f"${repeat} – {title}", "datasource": ds, "repeat": repeat, "repeatDirection": "h",
+            "maxPerRow": 1, "interval": "5s", "gridPos": {"h": 14, "w": 24, "x": 0, "y": y}, "targets": [{"refId": "A", "datasource": ds, "query": q}],
+            "fieldConfig": {"defaults": {"unit": unit, "decimals": 2, "displayName": "${__field.labels.sensor}",
+                                         "custom": {"lineWidth": 1, "spanNulls": 120000}}, "overrides": []},
+            "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "min", "max"]}}}
+
+
+variables = [var("unit", "Unit", 'import "influxdata/influxdb/schema"\nschema.tagValues(bucket: "zmon", tag: "unit", predicate: (r) => r._measurement == "zmon", start: v.timeRangeStart, stop: v.timeRangeStop)'),
+             var("unit_h", "Unit with humidity", has("-h"), 2), var("unit_p", "Unit with pressure", has("-p"), 2)]
+dash = {"uid": "zmon-proto1", "title": "ZMON boards", "tags": ["zmon"], "timezone": "browser", "schemaVersion": 39,
+        "refresh": "10s", "time": {"from": "now-1h", "to": "now"}, "templating": {"list": variables},
+        "panels": [chart(2, "Temperature (°C)", "unit", "r.sensor !~ /-[hp]$/", "celsius", 0),
+                   chart(3, "Humidity (%)", "unit_h", "r.sensor =~ /-h$/", "humidity", 14),
+                   chart(4, "Pressure (hPa)", "unit_p", "r.sensor =~ /-p$/", "pressurehpa", 28)]}
+st, r = call("POST", "/api/dashboards/db", {"dashboard": dash, "overwrite": True, "message": "one chart per board, unit list (2026-12-29)"})
 print("dashboard", st, r.get("status", r.get("message", "")), r.get("url", ""))
 sys.exit(0 if st == 200 else 1)
