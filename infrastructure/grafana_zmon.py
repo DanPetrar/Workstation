@@ -54,7 +54,7 @@ def chart(pid, title, repeat, cond, unit, y):
     return {"id": pid, "type": "timeseries", "title": f"${repeat} – {title}", "datasource": ds, "repeat": repeat, "repeatDirection": "h",
             "maxPerRow": 1, "interval": "5s", "gridPos": {"h": 14, "w": 24, "x": 0, "y": y}, "targets": [{"refId": "A", "datasource": ds, "query": q}],
             "fieldConfig": {"defaults": {"unit": unit, "decimals": 2, "displayName": "${__field.labels.sensor}",
-                                         "custom": {"lineWidth": 1, "spanNulls": 120000}}, "overrides": []},
+                                         "custom": {"lineWidth": 1, "spanNulls": 120000, "showPoints": "never"}}, "overrides": []},
             "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "min", "max"]}}}
 
 
@@ -65,6 +65,6 @@ dash = {"uid": "zmon-proto1", "title": "ZMON boards", "tags": ["zmon"], "timezon
         "panels": [chart(2, "Temperature (°C)", "unit", "r.sensor !~ /-[hp]$/", "celsius", 0),
                    chart(3, "Humidity (%)", "unit_h", "r.sensor =~ /-h$/", "humidity", 14),
                    chart(4, "Pressure (hPa)", "unit_p", "r.sensor =~ /-p$/", "pressurehpa", 28)]}
-st, r = call("POST", "/api/dashboards/db", {"dashboard": dash, "overwrite": True, "message": "one chart per board, unit list (2026-12-29)"})
+st, r = call("POST", "/api/dashboards/db", {"dashboard": dash, "overwrite": True, "message": "no dots (2026-12-31)"})
 print("dashboard", st, r.get("status", r.get("message", "")), r.get("url", ""))
 sys.exit(0 if st == 200 else 1)

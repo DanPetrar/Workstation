@@ -484,3 +484,9 @@ injected T 1056/1055.
 Source: `ZAX-ESP-Multisensor/server/grafana_zmon.py` (copy in `infrastructure/grafana_zmon.py`). Later the same day: age table removed, charts full width.
 **Way back:** Grafana Versions tab, version 1; or `server/grafana-zmon-proto1-v1-backup.json`.
 **Checked:** API queries per board; not seen in a browser.
+
+## 2026-12-31 17:40 — Grafana dashboard zmon-proto1: dots removed
+
+**What:** showPoints "always" -> "never" on the 3 charts (owner request). Source: `ZAX-ESP-Multisensor/server/grafana_zmon.py` (copy in `infrastructure/`).
+**Way back:** Grafana Versions tab, version 5; or `ZAX-ESP-Multisensor/server/grafana-zmon-proto1-v5-backup.json`.
+**Checked:** API shows "never" (version 6); not seen in a browser.
